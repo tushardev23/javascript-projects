@@ -3,33 +3,88 @@ const input = document.querySelector("#task");
 const list = document.querySelector("ul");
 const summary = document.querySelector('[role="status"]');
 
-function updateSummary() {
-  const completed = list.querySelectorAll(":checked").length;
-  summary.textContent = completed + " of " + list.children.length + " completed";
+const storageNote = document.querySelector("#storage-note");
+const storageKey = "javascript-projects.todo.v1";
+const tasks = [];
+let canSave = true;
+
+function saveTasks() {
+  if (!canSave) return;
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(tasks));
+  } catch {
+    canSave = false;
+    storageNote.textContent = "Changes won't be saved. Keep this tab open.";
+  }
 }
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-  const task = input.value.trim();
-  if (!task) {
-    input.focus();
-    return;
-  }
+function updateSummary() {
+  const completed = tasks.filter(task => task.done).length;
+  summary.textContent = tasks.length
+    ? completed + " of " + tasks.length + " completed"
+    : "No tasks yet";
+}
 
+function showTask(task) {
   const item = document.createElement("li");
   const label = document.createElement("label");
   const checkbox = document.createElement("input");
   const text = document.createElement("span");
 
   checkbox.type = "checkbox";
-  checkbox.addEventListener("change", updateSummary);
-  text.textContent = task;
+  checkbox.checked = task.done;
+  checkbox.addEventListener("change", function () {
+    task.done = checkbox.checked;
+    updateSummary();
+    saveTasks();
+  });
+  text.textContent = task.text;
 
   label.append(checkbox, text);
   item.append(label);
   list.append(item);
+}
+
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved === null) return;
+
+    const entries = JSON.parse(saved);
+    if (!Array.isArray(entries) || !entries.every(task =>
+      task && typeof task.text === "string" && task.text.trim() && typeof task.done === "boolean"
+    )) {
+      throw new Error("Invalid task data");
+    }
+
+    entries.forEach(task => {
+      tasks.push(task);
+      showTask(task);
+    });
+    updateSummary();
+  } catch {
+    // Protect existing data if the browser can't read it.
+    canSave = false;
+    storageNote.textContent = "Couldn't load saved tasks. New changes won't be saved.";
+  }
+}
+
+form.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const text = input.value.trim();
+  if (!text) {
+    input.focus();
+    return;
+  }
+
+  const task = { text, done: false };
+  tasks.push(task);
+  showTask(task);
   updateSummary();
+  saveTasks();
 
   input.value = "";
   input.focus();
 });
+
+loadTasks();

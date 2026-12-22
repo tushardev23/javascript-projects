@@ -5,6 +5,6 @@ Small projects built with HTML, CSS and vanilla JavaScript.
 
 Download or clone this repository and open [todo/index.html](./todo/index.html) in a browser. No installation needed.
 
-Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Refreshing clears the list.
+Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Tasks and checkmarks are saved in this browser using `localStorage`. They stay on this device. If storage is unavailable, you can still use the list until you leave the page.
 
 These projects are developed with AI assistance.
