@@ -6,6 +6,8 @@ const summary = document.querySelector('[role="status"]');
 const storageNote = document.querySelector("#storage-note");
 const storageKey = "javascript-projects.todo.v1";
 const tasks = [];
+const undo = document.querySelector("#undo");
+let lastDeleted = null;
 let canSave = true;
 
 function saveTasks() {
@@ -25,6 +27,29 @@ function updateSummary() {
     : "No tasks yet";
 }
 
+function deleteTask(task, item) {
+  const index = tasks.indexOf(task);
+  lastDeleted = { task, item, index };
+  tasks.splice(index, 1);
+  item.remove();
+  undo.hidden = false;
+  updateSummary();
+  saveTasks();
+  undo.focus();
+}
+
+undo.addEventListener("click", function () {
+  if (!lastDeleted) return;
+  const { task, item, index } = lastDeleted;
+  tasks.splice(index, 0, task);
+  list.insertBefore(item, list.children[index] || null);
+  lastDeleted = null;
+  undo.hidden = true;
+  updateSummary();
+  saveTasks();
+  item.querySelector("input").focus();
+});
+
 function showTask(task) {
   const item = document.createElement("li");
   const label = document.createElement("label");
@@ -40,8 +65,17 @@ function showTask(task) {
   });
   text.textContent = task.text;
 
+  const remove = document.createElement("button");
+  remove.type = "button";
+  remove.className = "delete";
+  remove.textContent = "Delete";
+  remove.setAttribute("aria-label", "Delete " + task.text);
+  remove.addEventListener("click", function () {
+    deleteTask(task, item);
+  });
+
   label.append(checkbox, text);
-  item.append(label);
+  item.append(label, remove);
   list.append(item);
 }
 

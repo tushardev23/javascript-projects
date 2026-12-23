@@ -40,10 +40,29 @@ button:hover { background: #114c3b; }
 p, small { color: #526960; }
 ul { list-style: none; padding: 0; }
 
+li {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid #dce5df;
+}
+
+.delete {
+  background: white;
+  border-color: #d9b9b4;
+  color: #962d20;
+  margin: 6px 0 6px 10px;
+  padding: 7px 10px;
+}
+
+.delete:hover { background: #fff0ee; }
+#undo { display: block; margin-bottom: 14px; }
+#undo[hidden] { display: none; }
+
 label {
+  flex: 1;
+  min-width: 0;
   align-items: center;
   padding: 12px 0;
-  border-top: 1px solid #dce5df;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
