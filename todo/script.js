@@ -7,6 +7,9 @@ const storageNote = document.querySelector("#storage-note");
 const storageKey = "javascript-projects.todo.v1";
 const tasks = [];
 const undo = document.querySelector("#undo");
+const filters = document.querySelectorAll("[data-filter]");
+const empty = document.querySelector("#empty");
+let currentFilter = "all";
 let lastDeleted = null;
 let canSave = true;
 
@@ -20,7 +23,33 @@ function saveTasks() {
   }
 }
 
-function updateSummary() {
+function selectFilter(name) {
+  currentFilter = name;
+  filters.forEach(button => {
+    button.setAttribute("aria-pressed", button.dataset.filter === name);
+  });
+  updateView();
+}
+
+filters.forEach(button => {
+  button.addEventListener("click", () => selectFilter(button.dataset.filter));
+});
+
+function updateView() {
+  // Keep every row in its original position so undo still works.
+  let visible = 0;
+  tasks.forEach((task, index) => {
+    const matches = currentFilter === "all" ||
+      (currentFilter === "active" && !task.done) ||
+      (currentFilter === "completed" && task.done);
+    list.children[index].hidden = !matches;
+    if (matches) visible++;
+  });
+
+  empty.textContent = tasks.length && visible === 0
+    ? "No " + currentFilter + " tasks."
+    : "";
+
   const completed = tasks.filter(task => task.done).length;
   summary.textContent = tasks.length
     ? completed + " of " + tasks.length + " completed"
@@ -33,7 +62,7 @@ function deleteTask(task, item) {
   tasks.splice(index, 1);
   item.remove();
   undo.hidden = false;
-  updateSummary();
+  updateView();
   saveTasks();
   undo.focus();
 }
@@ -45,7 +74,7 @@ undo.addEventListener("click", function () {
   list.insertBefore(item, list.children[index] || null);
   lastDeleted = null;
   undo.hidden = true;
-  updateSummary();
+  selectFilter("all");
   saveTasks();
   item.querySelector("input").focus();
 });
@@ -60,7 +89,8 @@ function showTask(task) {
   checkbox.checked = task.done;
   checkbox.addEventListener("change", function () {
     task.done = checkbox.checked;
-    updateSummary();
+    updateView();
+    if (item.hidden) document.querySelector('.filters [aria-pressed="true"]').focus();
     saveTasks();
   });
   text.textContent = task.text;
@@ -95,7 +125,7 @@ function loadTasks() {
       tasks.push(task);
       showTask(task);
     });
-    updateSummary();
+    updateView();
   } catch {
     // Protect existing data if the browser can't read it.
     canSave = false;
@@ -114,7 +144,7 @@ form.addEventListener("submit", function (event) {
   const task = { text, done: false };
   tasks.push(task);
   showTask(task);
-  updateSummary();
+  selectFilter(currentFilter === "completed" ? "all" : currentFilter);
   saveTasks();
 
   input.value = "";
