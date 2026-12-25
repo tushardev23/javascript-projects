@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Calculator</h1>
+    <output aria-live="polite">Enter two numbers</output>
+    <form>
+      <label>First number
+        <input id="first" type="number" step="any" required>
+      </label>
+      <label>Second number
+        <input id="second" type="number" step="any" required>
+      </label>
+      <div class="operations">
+        <button type="button" aria-label="Add">+</button>
+        <button type="button" aria-label="Subtract">−</button>
+        <button type="button" aria-label="Multiply">×</button>
+        <button type="button" aria-label="Divide">÷</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

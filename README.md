@@ -1,9 +1,13 @@
 # javascript-projects
 Small projects built with HTML, CSS and vanilla JavaScript.
 
-## [To-do list](./todo/)
+Download or clone the repository and open a project's `index.html` in your browser. No installation needed.
 
-Download or clone this repository and open [todo/index.html](./todo/index.html) in a browser. No installation needed.
+## [Calculator](./calculator/)
+
+Enter two numbers and choose **+**, **−**, **×** or **÷**. For example, try 350 ÷ 4 to get 87.5. Results are rounded to 12 significant digits for display.
+
+## [To-do list](./todo/)
 
 Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Use **Delete** to remove a task. **Undo last deletion** restores the most recently deleted task and its checkmark until you reload the page or delete another task.
 
