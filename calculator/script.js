@@ -3,7 +3,11 @@ const first = document.querySelector("#first");
 const second = document.querySelector("#second");
 const display = document.querySelector("output");
 
+const reuse = document.querySelector("#reuse");
+let lastResult;
+
 function calculate(operator) {
+  reuse.disabled = true;
   if (!form.reportValidity()) return;
 
   const a = first.valueAsNumber;
@@ -21,16 +25,36 @@ function calculate(operator) {
     result = a / b;
   }
 
-  // Round only for display to hide tiny floating-point errors.
-  display.textContent = Number.isFinite(result)
-    ? a + " " + operator + " " + b + " = " + Number(result.toPrecision(12))
-    : "Result is too large";
+  if (!Number.isFinite(result)) {
+    display.textContent = "Result is too large";
+    return;
+  }
+
+  // Keep the full result for the next calculation. Round only the display.
+  lastResult = result;
+  reuse.disabled = false;
+  display.textContent = a + " " + operator + " " + b + " = " + Number(result.toPrecision(12));
 }
 
-document.querySelectorAll("button").forEach(button => {
+document.querySelectorAll(".operations button").forEach(button => {
   button.addEventListener("click", () => calculate(button.textContent));
 });
 
 form.addEventListener("input", () => {
+  reuse.disabled = true;
   display.textContent = "Choose an operation";
+});
+
+reuse.addEventListener("click", () => {
+  first.value = lastResult;
+  second.value = "";
+  reuse.disabled = true;
+  display.textContent = "Enter the second number";
+  second.focus();
+});
+
+form.addEventListener("reset", () => {
+  reuse.disabled = true;
+  display.textContent = "Enter two numbers";
+  first.focus();
 });

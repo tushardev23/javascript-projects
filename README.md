@@ -5,7 +5,7 @@ Download or clone the repository and open a project's `index.html` in your brows
 
 ## [Calculator](./calculator/)
 
-Enter two numbers and choose **+**, **−**, **×** or **÷**. For example, try 350 ÷ 4 to get 87.5. Results are rounded to 12 significant digits for display.
+Enter two numbers and choose **+**, **−**, **×** or **÷**. For example, try 350 ÷ 4 to get 87.5. **Use result** puts the answer in the first field for your next calculation. Only the display rounds to 12 significant digits. **Clear** resets both fields.
 
 ## [To-do list](./todo/)
 

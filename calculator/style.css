@@ -64,3 +64,19 @@ button {
 
 button:hover { background: #094b41; }
 :focus-visible { outline: 3px solid #2462cd; outline-offset: 2px; }
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.actions button {
+  flex: 1;
+  font: inherit;
+  background: #e9eef6;
+  color: #192b44;
+}
+
+.actions button:enabled:hover { background: #d4e0f2; }
+.actions button:disabled { opacity: 0.5; cursor: default; }
