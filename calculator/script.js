@@ -6,6 +6,26 @@ const display = document.querySelector("output");
 const reuse = document.querySelector("#reuse");
 let lastResult;
 
+const recent = document.querySelector("#recent");
+const calculations = recent.querySelector("ol");
+const historyLimit = 5;
+
+function addToHistory(equation) {
+  const item = document.createElement("li");
+  item.textContent = equation;
+  calculations.prepend(item);
+  if (calculations.childElementCount > historyLimit) {
+    calculations.lastElementChild.remove();
+  }
+  recent.hidden = false;
+}
+
+document.querySelector("#clear-history").addEventListener("click", () => {
+  calculations.textContent = "";
+  recent.hidden = true;
+  first.focus();
+});
+
 function calculate(operator) {
   reuse.disabled = true;
   if (!form.reportValidity()) return;
@@ -34,6 +54,7 @@ function calculate(operator) {
   lastResult = result;
   reuse.disabled = false;
   display.textContent = a + " " + operator + " " + b + " = " + Number(result.toPrecision(12));
+  addToHistory(display.textContent);
 }
 
 document.querySelectorAll(".operations button").forEach(button => {

@@ -80,3 +80,36 @@ button:hover { background: #094b41; }
 
 .actions button:enabled:hover { background: #d4e0f2; }
 .actions button:disabled { opacity: 0.5; cursor: default; }
+
+#recent {
+  margin-top: 22px;
+  border-top: 1px solid #d4e0f2;
+  padding-top: 12px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+h2 { margin: 0; font-size: 1rem; }
+
+#clear-history {
+  background: transparent;
+  color: #116659;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+ol {
+  margin: 4px 0 0;
+  padding-left: 24px;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+li:first-child { font-weight: bold; }

@@ -7,6 +7,8 @@ Download or clone the repository and open a project's `index.html` in your brows
 
 Enter two numbers and choose **+**, **−**, **×** or **÷**. For example, try 350 ÷ 4 to get 87.5. **Use result** puts the answer in the first field for your next calculation. Only the display rounds to 12 significant digits. **Clear** resets both fields.
 
+The last five successful calculations appear newest first. **Clear history** removes them without changing your inputs or answer. Reloading also clears the list.
+
 ## [To-do list](./todo/)
 
 Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Use **Delete** to remove a task. **Undo last deletion** restores the most recently deleted task and its checkmark until you reload the page or delete another task.
