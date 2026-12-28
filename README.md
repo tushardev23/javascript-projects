@@ -9,6 +9,10 @@ Enter two numbers and choose **+**, **−**, **×** or **÷**. For example, try 
 
 The last five successful calculations appear newest first. **Clear history** removes them without changing your inputs or answer. Reloading also clears the list.
 
+## [Weather check](./weather/)
+
+Search a city to load its current temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches.
+
 ## [To-do list](./todo/)
 
 Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Use **Delete** to remove a task. **Undo last deletion** restores the most recently deleted task and its checkmark until you reload the page or delete another task.
