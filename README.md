@@ -11,7 +11,7 @@ The last five successful calculations appear newest first. **Clear history** rem
 
 ## [Weather check](./weather/)
 
-Search a city to load its current temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches.
+Search a city to load its current temperature, weather condition, “feels like” temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches.
 
 ## [To-do list](./todo/)
 
