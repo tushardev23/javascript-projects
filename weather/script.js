@@ -7,6 +7,8 @@ const temperature = result.querySelector(".temperature");
 const condition = result.querySelector(".condition");
 const details = result.querySelector(".details");
 const searchButton = form.querySelector("button");
+const unit = document.querySelector("#unit");
+let lastWeather = null;
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -25,12 +27,18 @@ function describeWeather(code) {
   return "Weather update";
 }
 
+// Keep the original Celsius values and convert only when displaying them.
+function formatTemperature(celsius) {
+  const value = unit.value === "F" ? celsius * 9 / 5 + 32 : celsius;
+  return Math.round(value) + "°" + unit.value;
+}
+
 function showWeather(city, weather) {
   title.textContent = city;
-  temperature.textContent = Math.round(weather.temperature) + "°C";
+  temperature.textContent = formatTemperature(weather.temperature);
   condition.textContent = describeWeather(weather.code);
   details.textContent =
-    "Feels like " + Math.round(weather.feelsLike) + "°C · Wind " +
+    "Feels like " + formatTemperature(weather.feelsLike) + " · Wind " +
     Math.round(weather.wind) + " km/h";
   result.hidden = false;
 }
@@ -63,18 +71,23 @@ async function findWeather(city) {
   };
 }
 
+unit.addEventListener("change", () => {
+  if (lastWeather) showWeather(lastWeather.city, lastWeather);
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const city = input.value.trim();
-  if (!city) return;
+  if (!city || searchButton.disabled) return;
 
   searchButton.disabled = true;
+  lastWeather = null;
   result.hidden = true;
   setStatus("Searching...");
 
   try {
-    const weather = await findWeather(city);
-    showWeather(weather.city, weather);
+    lastWeather = await findWeather(city);
+    showWeather(lastWeather.city, lastWeather);
     setStatus("Updated just now.");
   } catch (error) {
     setStatus(error.message, true);
