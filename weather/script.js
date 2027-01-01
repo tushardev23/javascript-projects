@@ -10,7 +10,66 @@ const searchButton = form.querySelector("button");
 const unit = document.querySelector("#unit");
 const forecastList = document.querySelector("#forecast-days");
 const forecastEmpty = document.querySelector("#forecast-empty");
+const recentSection = document.querySelector("#recent");
+const recentCities = document.querySelector("#recent-cities");
+const clearRecent = document.querySelector("#clear-recent");
+const storageKey = "weather-recent-cities";
 let lastWeather = null;
+let recent = loadRecent();
+
+function loadRecent() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(saved)
+      ? saved.filter(city => typeof city === "string" && city.trim()).slice(0, 3)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveRecent() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(recent));
+  } catch {
+    // Recent searches still work until the page is closed.
+  }
+}
+
+function showRecent() {
+  recentCities.textContent = "";
+  recentSection.hidden = recent.length === 0;
+
+  for (const city of recent) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = city;
+    button.addEventListener("click", () => {
+      if (searchButton.disabled) return;
+      input.value = city;
+      form.requestSubmit();
+    });
+    recentCities.append(button);
+  }
+}
+
+function rememberCity(city) {
+  // Use the typed city so tapping it repeats the same geocoding search.
+  recent = [city, ...recent.filter(
+    saved => saved.toLowerCase() !== city.toLowerCase()
+  )].slice(0, 3);
+  saveRecent();
+  showRecent();
+}
+
+clearRecent.addEventListener("click", () => {
+  recent = [];
+  saveRecent();
+  showRecent();
+  input.focus();
+});
+
+showRecent();
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -128,6 +187,7 @@ form.addEventListener("submit", async (event) => {
   try {
     lastWeather = await findWeather(city);
     showWeather(lastWeather.city, lastWeather);
+    rememberCity(city);
     setStatus("Updated just now.");
   } catch (error) {
     setStatus(error.message, true);

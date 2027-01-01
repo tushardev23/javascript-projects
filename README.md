@@ -11,7 +11,7 @@ The last five successful calculations appear newest first. **Clear history** rem
 
 ## [Weather check](./weather/)
 
-Search a city to load its current temperature, weather condition, “feels like” temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches. Switch between Celsius and Fahrenheit at any time; both the current and feels-like temperatures update without another request. Wind speed stays in km/h. The three-day forecast includes today and the next two days, with each day’s conditions and predicted low and high temperatures. These also follow the selected unit.
+Search a city to load its current temperature, weather condition, “feels like” temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches. Switch between Celsius and Fahrenheit at any time; both the current and feels-like temperatures update without another request. Wind speed stays in km/h. The three-day forecast includes today and the next two days, with each day’s conditions and predicted low and high temperatures. These also follow the selected unit. The three latest successful city searches are saved in this browser using `localStorage`. Select a city to fetch fresh weather, or click **Clear** to remove the history.
 
 ## [To-do list](./todo/)
 
