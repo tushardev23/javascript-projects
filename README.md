@@ -13,6 +13,10 @@ The last five successful calculations appear newest first. **Clear history** rem
 
 Search a city to load its current temperature, weather condition, “feels like” temperature and wind speed from the key-free Open-Meteo API. Open weather/index.html directly in a browser. An internet connection is needed for searches. Switch between Celsius and Fahrenheit at any time; both the current and feels-like temperatures update without another request. Wind speed stays in km/h. The three-day forecast includes today and the next two days, with each day’s conditions and predicted low and high temperatures. These also follow the selected unit. The three latest successful city searches are saved in this browser using `localStorage`. Select a city to fetch fresh weather, or click **Clear** to remove the history.
 
+## [JavaScript quiz](./quiz/)
+
+Answer five multiple-choice questions about JavaScript. Choose one answer per question and click **Next question** (or **Finish quiz** on the last one). The result shows how many answers were correct. Open `quiz/index.html` to play offline; refresh the page to start again.
+
 ## [To-do list](./todo/)
 
 Enter a task and press Enter or click **Add**. Check a task to complete it and uncheck it to reopen it. Use **Delete** to remove a task. **Undo last deletion** restores the most recently deleted task and its checkmark until you reload the page or delete another task.

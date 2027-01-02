@@ -1,0 +1,79 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #eef2ff;
+  color: #202c4b;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  width: 100%;
+  max-width: 520px;
+  min-width: 0;
+  padding: clamp(20px, 5vw, 32px);
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 12px 40px #202c4b14;
+}
+
+h1 { margin: 0; font-size: 1.7rem; }
+.intro { margin: 6px 0 24px; color: #526078; }
+#progress { color: #475b9f; font-size: .9rem; font-weight: bold; }
+
+fieldset {
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 0 24px;
+}
+
+legend {
+  padding: 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+#answers { display: grid; gap: 10px; margin-top: 16px; }
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid #c5cee3;
+  border-radius: 10px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+label:has(input:checked) {
+  background: #eef2ff;
+  border-color: #475b9f;
+}
+
+input { accent-color: #394da2; }
+
+button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 10px;
+  background: #394da2;
+  color: white;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #283a83; }
+:focus-visible { outline: 3px solid #2462cd; outline-offset: 3px; }
+
+#result { text-align: center; padding: 16px 0; }
+#result h2 { margin: 0; }
+#score { font-size: 1.5rem; font-weight: bold; color: #394da2; }
